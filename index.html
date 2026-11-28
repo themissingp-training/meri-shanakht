@@ -486,7 +486,7 @@ footer{padding-block:24px;background:#0A0C22;color:#8E92BA;font-size:.9rem}
           function f(ts){if(!st)st=ts;var p=Math.min((ts-st)/1200,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString('en-US')+sf;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.4}).observe(nb);
     }
   }
-  var BOOKING="";   /* paste the Google Calendar booking-page link here */
+  var BOOKING="https://calendar.app.google/1cPLaPYCPXwQADqJ7";   /* paste the Google Calendar booking-page link here */
   var INBOX="themissingp.support@gmail.com";
   var form=document.getElementById('leadform'),step=1,err=document.getElementById('err'),nb=document.getElementById('nextbtn'),bb=document.getElementById('backbtn'),bars=form.querySelectorAll('.prog i');
   function go(n){step=n;form.querySelectorAll('.step').forEach(function(s){s.hidden=+s.dataset.step!==n});bars.forEach(function(b,i){b.classList.toggle('on',i<n)});bb.hidden=n===1;nb.textContent=n===2?'Send →':'Next →';err.textContent='';}
@@ -502,7 +502,7 @@ footer{padding-block:24px;background:#0A0C22;color:#8E92BA;font-size:.9rem}
     fetch('https://formsubmit.co/ajax/'+INBOX,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d),keepalive:true}).catch(function(){});
     var wa='https://wa.me/923350560516?text='+encodeURIComponent('Hi, I just sent an enquiry for Meri Shanakht.');
     document.getElementById('cal-box').innerHTML=BOOKING
-      ?'<p>Pick a time below for a call with our team.</p><iframe src="'+BOOKING+(BOOKING.indexOf('?')<0?'?gv=true':'&gv=true')+'" title="Book a call" style="width:100%;height:640px;border:0;border-radius:12px;background:#fff;margin-top:10px"></iframe><p class="cal-alt">Calendar not showing? <a href="'+BOOKING+'" target="_blank" rel="noopener">Open it in a new tab →</a></p>'
+      ?'<p>We have your details. Last step: pick a time for a call with our team.</p><a class="btn" href="'+BOOKING+'" target="_blank" rel="noopener" style="margin-top:12px;display:inline-flex">Pick a time on our calendar →</a><p class="cal-alt">Prefer WhatsApp? <a href="'+wa+'" target="_blank" rel="noopener">Message us →</a></p>'
       :'<p>We have your details and will call you within one working day to fix a time.</p><p class="cal-alt">Prefer to talk now? <a href="'+wa+'" target="_blank" rel="noopener">WhatsApp us →</a></p>';
     document.getElementById('contact').scrollIntoView({behavior:'smooth'});
   });
